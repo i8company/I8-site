@@ -19,243 +19,19 @@
     <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
     <link rel="manifest" href="../manifest.json">
-    <meta name="theme-color" content="#7B4DFF">
+    <meta name="theme-color" content="#110a21">
 
     <!-- ─── Google Fonts ─── -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&family=Funnel+Sans:wght@400..700&display=swap" rel="stylesheet">
 
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
     <!-- Styles -->
     <link rel="stylesheet" href="../css/style.css">
-    <style>
-        .service-page-hero {
-            padding: 120px 0 60px;
-            min-height: 70vh;
-            display: flex;
-            align-items: center;
-            background: radial-gradient(circle at top right, rgba(123, 77, 255, 0.1), transparent);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .service-page-hero::before {
-            content: '';
-            position: absolute;
-            top: 20%;
-            right: -10%;
-            width: 500px;
-            height: 500px;
-            background: var(--primary-glow);
-            filter: blur(120px);
-            opacity: 0.15;
-            z-index: -1;
-            animation: glowBreath 8s infinite alternate;
-        }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--primary-light);
-            font-weight: 500;
-            margin-bottom: 2rem;
-            transition: var(--transition-base);
-        }
-
-        .back-link:hover {
-            transform: translateX(-5px);
-            color: white;
-        }
-
-        .service-content-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .hero-title {
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
-            line-height: 1.1;
-            margin-bottom: 2rem;
-            background: linear-gradient(to bottom, #fff, #a5a5a5);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-subtitle {
-            font-size: 1.25rem;
-            color: var(--text-muted);
-            line-height: 1.7;
-            max-width: 600px;
-            margin-bottom: 3rem;
-        }
-
-        .visual-card {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
-            border: 1px solid var(--border-glass);
-            border-radius: 24px;
-            padding: 2.5rem;
-            position: relative;
-            z-index: 1;
-            overflow: hidden;
-            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
-            text-align: center;
-        }
-
-        .visual-card i {
-            font-size: 6rem;
-            color: var(--primary-light);
-            filter: drop-shadow(0 0 20px var(--primary-glow));
-        }
-
-        .features-detailed {
-            padding: 40px 0;
-            background: rgba(255, 255, 255, 0.02);
-        }
-
-        .features-mini-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .mini-feature-card {
-            padding: 2.5rem;
-            border-radius: 20px;
-            background: var(--glass-bg);
-            border: 1px solid var(--border-glass);
-            transition: var(--transition-bounce);
-        }
-
-        .mini-feature-card:hover {
-            border-color: var(--primary-light);
-            transform: translateY(-8px);
-        }
-
-        .mini-icon {
-            font-size: 2rem;
-            color: var(--primary-light);
-            margin-bottom: 1.5rem;
-            display: block;
-        }
-        
-        .audience-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-top: 3rem;
-        }
-        
-        .audience-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 16px;
-            padding: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            transition: var(--transition-base);
-        }
-        
-        .audience-card:hover {
-            background: rgba(255, 255, 255, 0.05);
-            border-color: var(--primary-light);
-            transform: translateY(-3px);
-        }
-        
-        .audience-card i {
-            font-size: 1.5rem;
-            color: var(--primary-light);
-            flex-shrink: 0;
-        }
-        
-        .audience-card p {
-            margin: 0;
-            font-weight: 500;
-            color: white;
-        }
-
-        .edge-section {
-            padding: 80px 0;
-            text-align: center;
-            background: linear-gradient(to bottom, transparent, rgba(123, 77, 255, 0.05), transparent);
-        }
-
-        .edge-box {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 4rem;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 32px;
-            background: rgba(3, 5, 12, 0.5);
-            backdrop-filter: blur(10px);
-        }
-
-        .section {
-            padding: 80px 0;
-        }
-
-        .final-cta {
-            padding: 80px 0;
-            text-align: center;
-        }
-        
-        /* Plan overrides */
-        .plan-card .plan-tier {
-            font-size: 1rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 0.5rem;
-        }
-        
-        .plan-card h3 {
-            font-size: 1.2rem;
-            margin-bottom: 1.5rem;
-            color: var(--text-light);
-        }
-        
-        .plan-price .period.block {
-            display: block;
-            font-size: 0.9rem;
-            margin-top: -0.2rem;
-        }
-        
-        .plan-price-monthly {
-            margin-top: 0.5rem;
-            margin-bottom: 2rem;
-        }
-        
-        .plan-price-monthly .plus {
-            font-size: 1.5rem;
-            color: var(--primary-light);
-            font-weight: 700;
-        }
-        
-        .plan-features li {
-            align-items: flex-start;
-        }
-        
-        .plan-features i {
-            margin-top: 0.2rem;
-        }
-
-        @media (max-width: 991px) {
-            .service-content-grid {
-                grid-template-columns: 1fr;
-                gap: 4rem;
-                text-align: center;
-            }
-            .hero-subtitle {
-                margin-inline: auto;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="../css/site.css">
 </head>
 
 <body>
@@ -263,213 +39,106 @@
     <header class="navbar">
         <div class="container nav-container">
             <a href="../index.html" class="logo">
-                <img src="../assets/i8logo.png" alt="i8 Company" id="nav-logo">
-                <span id="text-logo">Company</span>
+                <img src="../assets/i8.webp" width="390" height="512" alt="i8">
+                <span class="logo-nome">Company</span>
             </a>
-            <nav class="nav-links">
-                <a href="../index.html#servicos">Soluções</a>
-                <a href="../index.html#planos">Planos</a>
-                <a href="../sites/">Sites</a>
+            <nav class="nav-links" id="menu" aria-label="Principal">
                 <a href="https://app.i8company.com">App I8</a>
-                <a href="../index.html#faq">Dúvidas</a>
+                <a href="../chat/">Chatbot</a>
+                <a href="../crm/">CRM</a>
+                <a href="../automacoes/">Automações</a>
+                <a href="../sites/">Sites</a>
+                <a href="../index.html#planos">Planos</a>
             </nav>
+            <div class="nav-pilula" data-ilha="menu"></div>
             <div class="nav-actions">
-                <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20as%20automa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="nav-cta">Falar com a i8</a>
+                <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20as%20automa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="nav-cta"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"></i>Chamar<span> no WhatsApp</span></a>
+                <button type="button" class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
             </div>
         </div>
     </header>
 
     <main>
-        <!-- HERO -->
-        <section class="service-page-hero">
+        <section class="faixa abre">
             <div class="container">
-                <a href="../index.html#servicos" class="back-link">
-                    <i class="ph ph-arrow-left"></i> Voltar para soluções
-                </a>
-                <div class="service-content-grid">
-                    <div class="fade-in-up">
-                        <p class="section-tag">Automações para vendas e operação</p>
-                        <h1 class="hero-title">O follow-up sai mesmo quando <span class="highlight">ninguém lembra</span></h1>
-                        <p class="hero-subtitle">As automações da i8 retomam contato com quem parou de responder, distribuem os leads entre os vendedores e emitem nota e contrato. Tudo parte do que já está no seu CRM.</p>
-                        <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: inherit;">
-                            <a href="#precos" class="btn btn-primary">Ver o plano Ouro</a>
-                            <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20as%20automa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="btn btn-outline">Falar com a i8</a>
-                        </div>
+                <div class="dupla">
+                    <div>
+                        <h1>O follow-up sai mesmo quando ninguém lembra</h1>
+                        <p class="apoio">As automações da i8 retomam contato com quem parou de responder, distribuem os leads entre os vendedores e emitem nota e contrato. Tudo parte do que já está no seu CRM.</p>
+                        <div class="abre-acoes">
+                        <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20as%20automa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="btn btn-primary" data-botao="forte" data-icone="whatsapp-logo">Quero automatizar isso</a>
+                        <a href="#precos" class="btn btn-outline" data-botao="vidro">Ver o plano Ouro</a>
                     </div>
-                    <div class="service-visual fade-in-up delay-1">
-                        <div class="visual-card" style="text-align: center;">
-                            <i class="ph ph-arrows-clockwise"></i>
-                            <div style="margin-top: 2rem;">
-                                <h3 style="margin-bottom: 0.5rem; color: #fff;">Plano Ouro</h3>
-                                <p style="color: var(--text-muted); font-size: 0.9rem;">Chatbot + CRM + automações</p>
-                            </div>
-                        </div>
                     </div>
+                    <div class="auto-lugar" data-ilha="automacoes"></div>
                 </div>
             </div>
         </section>
 
-        <!-- PROBLEMA -->
-        <section class="section">
-            <div class="container" style="text-align: center;">
-                <div class="section-header fade-in-up" style="margin-bottom: 0;">
-                    <h2 style="margin-inline: auto; max-width: 800px;">Quantos orçamentos você enviou este mês e nunca mais cobrou?</h2>
-                    <p class="section-desc" style="margin: 1.5rem auto 0;">A equipe se ocupa com quem está chamando agora, e quem pediu preço na semana passada fica para trás. A automação cuida dessa segunda fila.</p>
+        <section class="faixa claro">
+            <div class="container">
+                <div class="crm-abre">
+                    <h2 data-ilha="titulo">Quantos orçamentos você enviou este mês e nunca mais cobrou?</h2>
+                    <p class="apoio">A equipe se ocupa com quem está chamando agora, e quem pediu preço na semana passada fica para trás. A automação cuida dessa segunda fila.</p>
+                </div>
+                <h3 class="publico-titulo">Faz mais sentido para quem já tem volume</h3>
+                <div class="publico"><span><i class="ph-fill ph-users" aria-hidden="true"></i>Equipes com mais de um vendedor</span><span><i class="ph-fill ph-megaphone" aria-hidden="true"></i>Empresas que anunciam todo mês</span><span><i class="ph-fill ph-shopping-cart" aria-hidden="true"></i>Lojas virtuais com pedidos diários</span><span><i class="ph-fill ph-stethoscope" aria-hidden="true"></i>Clínicas com retorno e reagendamento</span></div>
+            </div>
+        </section>
+
+        <section class="faixa">
+            <div class="container">
+                <h2 data-ilha="titulo">O que passa a acontecer sozinho</h2>
+                <div class="lista-forte">
+                    <div><i class="ph-fill ph-chat-circle-dots" aria-hidden="true"></i><h3>Follow-up</h3><p>Quem recebeu orçamento e não respondeu recebe uma nova mensagem no prazo que você definir.</p></div>
+                    <div><i class="ph-fill ph-repeat" aria-hidden="true"></i><h3>Remarketing</h3><p>Contatos antigos voltam a receber ofertas de acordo com o que já compraram ou perguntaram.</p></div>
+                    <div><i class="ph-fill ph-users-three" aria-hidden="true"></i><h3>Distribuição de leads</h3><p>O lead é qualificado na conversa e vai para o vendedor certo, seguindo as suas regras.</p></div>
+                    <div><i class="ph-fill ph-chart-line-up" aria-hidden="true"></i><h3>Origem de cada venda</h3><p>As UTMs mostram qual anúncio do Meta ou do Google trouxe o cliente, com CPA e receita no painel.</p></div>
+                    <div><i class="ph-fill ph-file-text" aria-hidden="true"></i><h3>Nota fiscal e contrato</h3><p>Venda fechada gera os documentos sem alguém digitar os dados outra vez.</p></div>
+                    <div><i class="ph-fill ph-hard-drives" aria-hidden="true"></i><h3>Servidor dedicado</h3><p>Seu sistema roda em uma VPS exclusiva, separada dos outros clientes.</p></div>
                 </div>
             </div>
         </section>
 
-        <!-- RECURSOS -->
-        <section class="features-detailed" style="padding: 80px 0;">
+        <section id="precos" class="faixa faixa-auto">
             <div class="container">
-                <div class="section-header fade-in-up" style="text-align: center; margin-bottom: 3rem;">
-                    <h2 style="margin-inline: auto; max-width: 800px;">O que passa a acontecer sozinho</h2>
+                <h2 data-ilha="titulo">As automações fazem parte do Ouro</h2>
+                <p class="apoio">Elas usam os dados do chatbot e do CRM, por isso o Ouro já inclui os dois.</p>
+                <div class="planos-grade">
+                    <article class="plano" data-ilha="cartao" data-cor="#e79a5b" style="--medalha: linear-gradient(160deg,#f0b27c,#a35a22)">
+                        <h3 class="plano-nome">Bronze</h3>
+                        <div class="plano-valor"><span>R$</span><span data-preco="1500">1.500</span></div>
+                        <p class="plano-mensal">na entrega, mais R$ 250 por mês</p>
+                        <ul><li>Agente de IA 24 horas no WhatsApp e no site</li><li>Fluxo de conversa feito para vender e agendar</li><li>Contatos salvos em um banco de dados que é seu</li><li>Suporte para correções e melhorias</li></ul>
+                        <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20no%20plano%20Bronze%20(chatbot%20com%20IA)." target="_blank" rel="noopener" class="btn btn-primary btn-full" data-plano-botao="vidro">Começar com o chatbot</a>
+                    </article>
+                    <article class="plano" data-ilha="cartao" data-cor="#d9ccff" style="--medalha: linear-gradient(160deg,#ffffff,#9a9db0)">
+                        <h3 class="plano-nome">Prata</h3>
+                        <div class="plano-valor"><span>R$</span><span data-preco="2900">2.900</span></div>
+                        <p class="plano-mensal">na entrega, mais R$ 350 por mês</p>
+                        <ul><li>Tudo do Bronze</li><li>CRM com a sua marca e o seu domínio</li><li>WhatsApp, Instagram e Facebook na mesma tela</li><li>Funil de vendas visual para a equipe</li><li>Financeiro, estoque e etiquetas de envio</li><li>Avisos de rastreio e de agenda</li></ul>
+                        <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20no%20plano%20Prata%20(chatbot%20%2B%20CRM)." target="_blank" rel="noopener" class="btn btn-primary btn-full" data-plano-botao="vidro">Organizar minhas vendas</a>
+                    </article>
+                    <article class="plano" data-destaque data-ilha="cartao" data-cor="#ffd34d" style="--medalha: linear-gradient(160deg,#ffe58a,#c98a00)">
+                        <h3 class="plano-nome">Ouro<small>Recomendado</small></h3>
+                        <div class="plano-valor"><span>R$</span><span data-preco="4500">4.500</span></div>
+                        <p class="plano-mensal">na entrega, mais R$ 450 por mês</p>
+                        <ul><li>Tudo do Prata</li><li>Follow-up e remarketing automáticos</li><li>Leads qualificados e distribuídos entre os vendedores</li><li>UTMs e integração com Meta Ads e Google Ads</li><li>Nota fiscal e contrato automáticos</li><li>Servidor VPS dedicado</li></ul>
+                        <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20no%20plano%20Ouro%20(chatbot%20%2B%20CRM%20%2B%20automa%C3%A7%C3%B5es)." target="_blank" rel="noopener" class="btn btn-primary btn-full" data-plano-botao="forte">Automatizar minha empresa</a>
+                    </article>
                 </div>
-                <div class="features-mini-grid">
-                    <div class="mini-feature-card fade-in-up">
-                        <i class="ph ph-chat-circle-dots mini-icon"></i>
-                        <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Follow-up</h3>
-                        <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">Quem recebeu orçamento e não respondeu recebe uma nova mensagem no prazo que você definir.</p>
-                    </div>
-                    <div class="mini-feature-card fade-in-up delay-1">
-                        <i class="ph ph-repeat mini-icon"></i>
-                        <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Remarketing</h3>
-                        <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">Contatos antigos voltam a receber ofertas de acordo com o que já compraram ou perguntaram.</p>
-                    </div>
-                    <div class="mini-feature-card fade-in-up delay-2">
-                        <i class="ph ph-users-three mini-icon"></i>
-                        <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Distribuição de leads</h3>
-                        <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">O lead é qualificado na conversa e vai para o vendedor certo, seguindo as suas regras.</p>
-                    </div>
-                    <div class="mini-feature-card fade-in-up">
-                        <i class="ph ph-chart-line-up mini-icon"></i>
-                        <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Origem de cada venda</h3>
-                        <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">As UTMs mostram qual anúncio do Meta ou do Google trouxe o cliente, com CPA e receita no painel.</p>
-                    </div>
-                    <div class="mini-feature-card fade-in-up delay-1">
-                        <i class="ph ph-file-text mini-icon"></i>
-                        <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Nota fiscal e contrato</h3>
-                        <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">Venda fechada gera os documentos sem alguém digitar os dados outra vez.</p>
-                    </div>
-                    <div class="mini-feature-card fade-in-up delay-2">
-                        <i class="ph ph-hard-drives mini-icon"></i>
-                        <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Servidor dedicado</h3>
-                        <p style="font-size: 0.95rem; color: var(--text-muted); line-height: 1.6;">Seu sistema roda em uma VPS exclusiva, separada dos outros clientes.</p>
-                    </div>
+                <div class="recado">
+                    <h3>Ainda não tem CRM? Comece por ele.</h3>
+                    <p>A automação depende de contatos organizados. Se hoje eles estão espalhados em planilhas e celulares, o Prata resolve essa parte e você passa para o Ouro depois.</p>
                 </div>
             </div>
         </section>
 
-        <!-- PARA QUEM É -->
-        <section class="section">
+        <section class="faixa fecho">
             <div class="container">
-                <div class="section-header fade-in-up" style="text-align: center; margin-bottom: 0;">
-                    <h2 style="max-width: 800px; margin: 0 auto;">Faz mais sentido para quem já tem volume</h2>
-                </div>
-                <div class="audience-grid fade-in-up delay-1">
-                    <div class="audience-card">
-                        <i class="ph ph-users"></i>
-                        <p>Equipes com mais de um vendedor</p>
-                    </div>
-                    <div class="audience-card">
-                        <i class="ph ph-megaphone"></i>
-                        <p>Empresas que anunciam todo mês</p>
-                    </div>
-                    <div class="audience-card">
-                        <i class="ph ph-shopping-cart"></i>
-                        <p>Lojas virtuais com pedidos diários</p>
-                    </div>
-                    <div class="audience-card">
-                        <i class="ph ph-stethoscope"></i>
-                        <p>Clínicas com retorno e reagendamento</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PLANOS -->
-        <section id="precos" class="section">
-            <div class="container">
-                <div class="section-header fade-in-up" style="text-align: center;">
-                    <h2>As automações fazem parte do Ouro</h2>
-                    <p class="section-desc" style="margin-inline: auto;">Elas usam os dados do chatbot e do CRM, por isso o Ouro já inclui os dois.</p>
-                </div>
-                <div class="plans-grid">
-                    <div class="plan-card glass-card fade-in-up">
-                        <p class="plan-tier" style="color: #CD7F32;">Plano Bronze</p>
-                        <h3>Chatbot com IA</h3>
-                        <div class="plan-price">
-                            <span class="currency">R$</span>
-                            <span class="amount">1.500</span>
-                            <span class="period" style="display: block;">na entrega + R$ 250 por mês</span>
-                        </div>
-                        <ul class="plan-features">
-                            <li><i class="ph ph-check-circle"></i> Agente de IA 24 horas no WhatsApp e no site</li>
-                            <li><i class="ph ph-check-circle"></i> Fluxo de conversa feito para vender e agendar</li>
-                            <li><i class="ph ph-check-circle"></i> Contatos salvos em um banco de dados que é seu</li>
-                            <li><i class="ph ph-check-circle"></i> Suporte para correções e melhorias</li>
-                        </ul>
-                        <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20no%20plano%20Bronze%20(chatbot%20com%20IA)." target="_blank" rel="noopener" class="btn btn-secondary btn-full">Quero o Bronze</a>
-                    </div>
-                    <div class="plan-card glass-card fade-in-up delay-1">
-                        <p class="plan-tier" style="color: #C0C0C0;">Plano Prata</p>
-                        <h3>Chatbot + CRM</h3>
-                        <div class="plan-price">
-                            <span class="currency">R$</span>
-                            <span class="amount">2.900</span>
-                            <span class="period" style="display: block;">na entrega + R$ 350 por mês</span>
-                        </div>
-                        <ul class="plan-features">
-                            <li><i class="ph ph-check-circle"></i> Tudo do Bronze</li>
-                            <li><i class="ph ph-check-circle"></i> CRM com a sua marca e o seu domínio</li>
-                            <li><i class="ph ph-check-circle"></i> WhatsApp, Instagram e Facebook na mesma tela</li>
-                            <li><i class="ph ph-check-circle"></i> Funil de vendas visual para a equipe</li>
-                            <li><i class="ph ph-check-circle"></i> Financeiro, estoque e etiquetas de envio</li>
-                            <li><i class="ph ph-check-circle"></i> Avisos de rastreio e de agenda</li>
-                        </ul>
-                        <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20no%20plano%20Prata%20(chatbot%20%2B%20CRM)." target="_blank" rel="noopener" class="btn btn-secondary btn-full">Quero o Prata</a>
-                    </div>
-                    <div class="plan-card glass-card popular fade-in-up delay-2">
-                        <div class="popular-badge">Recomendado</div>
-                        <p class="plan-tier" style="color: #FFD700;">Plano Ouro</p>
-                        <h3>Chatbot + CRM + automações</h3>
-                        <div class="plan-price">
-                            <span class="currency">R$</span>
-                            <span class="amount">4.500</span>
-                            <span class="period" style="display: block;">na entrega + R$ 450 por mês</span>
-                        </div>
-                        <ul class="plan-features">
-                            <li><i class="ph ph-check-circle"></i> Tudo do Prata</li>
-                            <li><i class="ph ph-check-circle"></i> Follow-up e remarketing automáticos</li>
-                            <li><i class="ph ph-check-circle"></i> Leads qualificados e distribuídos entre os vendedores</li>
-                            <li><i class="ph ph-check-circle"></i> UTMs e integração com Meta Ads e Google Ads</li>
-                            <li><i class="ph ph-check-circle"></i> Nota fiscal e contrato automáticos</li>
-                            <li><i class="ph ph-check-circle"></i> Servidor VPS dedicado</li>
-                        </ul>
-                        <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20no%20plano%20Ouro%20(chatbot%20%2B%20CRM%20%2B%20automa%C3%A7%C3%B5es)." target="_blank" rel="noopener" class="btn btn-primary btn-full">Quero o Ouro</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ARGUMENTO -->
-        <section class="edge-section">
-            <div class="container">
-                <div class="edge-box fade-in-up">
-                    <h2 style="margin-bottom: 1.5rem;">Ainda não tem CRM? Comece por ele.</h2>
-                    <p style="color: var(--text-muted);">A automação depende de contatos organizados. Se hoje eles estão espalhados em planilhas e celulares, o Prata resolve essa parte e você passa para o Ouro depois.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- CHAMADA FINAL -->
-        <section class="final-cta">
-            <div class="container">
-                <div class="fade-in-up">
-                    <h2>Qual tarefa a sua equipe mais esquece?</h2>
-                    <p class="section-desc" style="margin: 1.5rem auto 3rem;">Conte para a gente. É por ela que a implantação começa.</p>
-                    <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20as%20automa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="btn btn-primary">Quero automatizar <i class="ph ph-arrow-right"></i></a>
-                </div>
+                <h2 data-ilha="titulo" data-alinhar="center">Qual tarefa a sua equipe mais esquece?</h2>
+                <p class="apoio">Conte para a gente. É por ela que a implantação começa.</p>
+                <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20as%20automa%C3%A7%C3%B5es." target="_blank" rel="noopener" class="btn btn-outline" data-botao="vidro" data-icone="whatsapp-logo">Contar qual é a tarefa</a>
             </div>
         </section>
     </main>
@@ -478,8 +147,8 @@
         <div class="container footer-grid">
             <div class="footer-brand">
                 <a href="../index.html" class="logo">
-                    <img src="../assets/i8logo.png" alt="i8 Company">
-                    <span id="text-logo">Company</span>
+                    <img src="../assets/i8.webp" width="390" height="512" alt="i8" loading="lazy">
+                    <span class="logo-nome">Company</span>
                 </a>
                 <p>Chatbot com IA, CRM e automações para empresas que atendem e vendem pelo WhatsApp.</p>
                 <div class="social-links">
@@ -501,7 +170,7 @@
                 <h4>Contato</h4>
                 <p><a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20as%20automa%C3%A7%C3%B5es." target="_blank" rel="noopener">WhatsApp (51) 98017-0073</a></p>
                 <p>admi8company@gmail.com</p>
-                <a href="../index.html#contato" class="btn btn-outline btn-full" style="margin-top: 1rem;">Preencher formulário</a>
+                <a href="../index.html#contato" class="btn btn-outline btn-full" style="margin-top: 1rem;">Deixar meus dados</a>
             </div>
         </div>
         <div class="container footer-bottom">
@@ -510,5 +179,6 @@
     </footer>
 
     <script src="../js/main.js"></script>
+    <script type="module" src="../js/site/site.js"></script>
 </body>
 </html>

@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- ─── SEO Essentials ─── -->
-    <title>i8 Company | Chatbot com IA, CRM e automações para WhatsApp</title>
-    <meta name="description" content="Agente de IA que atende no WhatsApp 24 horas, CRM com a sua marca e automações de follow-up. Implantação feita pela i8 Company. Planos a partir de R$ 1.500.">
-    <meta name="keywords" content="i8 company, chatbot com IA, chatbot WhatsApp, agente de IA, CRM, automação de atendimento, follow-up automático, landing page, criação de sites">
+    <title>App I8: o marketing da sua empresa em um aplicativo | i8 Company</title>
+    <meta name="description" content="Crie os vídeos e criativos da sua empresa no App I8. A i8 também faz chatbot com IA para WhatsApp, CRM, automações e sites.">
+    <meta name="keywords" content="i8 company, app i8, aplicativo de marketing, criar vídeos para empresa, chatbot com IA, chatbot WhatsApp, agente de IA, CRM, automação de atendimento, follow-up automático, landing page, criação de sites">
     <meta name="author" content="i8 Company">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://i8company.com/">
@@ -18,14 +18,14 @@
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#7B4DFF">
-    <meta name="msapplication-TileColor" content="#03050C">
+    <meta name="theme-color" content="#110a21">
+    <meta name="msapplication-TileColor" content="#110a21">
 
     <!-- ─── Open Graph (Facebook, WhatsApp, LinkedIn) ─── -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://i8company.com/">
-    <meta property="og:title" content="i8 Company | Chatbot com IA, CRM e automações para WhatsApp">
-    <meta property="og:description" content="Agente de IA que atende no WhatsApp 24 horas, CRM com a sua marca e automações de follow-up. Implantação feita pela i8 Company. Planos a partir de R$ 1.500.">
+    <meta property="og:title" content="App I8: o marketing da sua empresa em um aplicativo | i8 Company">
+    <meta property="og:description" content="Crie os vídeos e criativos da sua empresa no App I8. A i8 também faz chatbot com IA para WhatsApp, CRM, automações e sites.">
     <meta property="og:image" content="https://i8company.com/assets/icon-512.png">
     <meta property="og:image:width" content="512">
     <meta property="og:image:height" content="512">
@@ -34,8 +34,8 @@
 
     <!-- ─── Twitter Card ─── -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="i8 Company | Chatbot com IA, CRM e automações para WhatsApp">
-    <meta name="twitter:description" content="Agente de IA que atende no WhatsApp 24 horas, CRM com a sua marca e automações de follow-up. Implantação feita pela i8 Company. Planos a partir de R$ 1.500.">
+    <meta name="twitter:title" content="App I8: o marketing da sua empresa em um aplicativo | i8 Company">
+    <meta name="twitter:description" content="Crie os vídeos e criativos da sua empresa no App I8. A i8 também faz chatbot com IA para WhatsApp, CRM, automações e sites.">
     <meta name="twitter:image" content="https://i8company.com/assets/icon-512.png">
 
     <!-- ─── Schema.org Structured Data ─── -->
@@ -46,7 +46,7 @@
         "name": "i8 Company",
         "url": "https://i8company.com",
         "logo": "https://i8company.com/assets/i8logo.png",
-        "description": "Chatbot com IA, CRM e automações para empresas que atendem e vendem pelo WhatsApp.",
+        "description": "App I8, aplicativo de marketing para empresas, além de chatbot com IA, CRM, automações e sites.",
         "email": "admi8company@gmail.com",
         "sameAs": [
             "https://www.instagram.com/i8.company/"
@@ -143,13 +143,14 @@
     <!-- ─── Google Fonts ─── -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&family=Funnel+Sans:wght@400..700&display=swap" rel="stylesheet">
 
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
     <!-- Styles -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/site.css">
 </head>
 
 <body>
@@ -157,18 +158,21 @@
     <header class="navbar">
         <div class="container nav-container">
             <a href="#" class="logo">
-                <img src="assets/i8logo.png" alt="i8 Company" id="nav-logo">
-                <span id="text-logo">Company</span>
+                <img src="assets/i8.webp" width="390" height="512" alt="i8">
+                <span class="logo-nome">Company</span>
             </a>
-            <nav class="nav-links">
-                <a href="#servicos">Soluções</a>
-                <a href="#planos">Planos</a>
-                <a href="sites/">Sites</a>
+            <nav class="nav-links" id="menu" aria-label="Principal">
                 <a href="https://app.i8company.com">App I8</a>
-                <a href="#faq">Dúvidas</a>
+                <a href="chat/">Chatbot</a>
+                <a href="crm/">CRM</a>
+                <a href="automacoes/">Automações</a>
+                <a href="sites/">Sites</a>
+                <a href="#planos">Planos</a>
             </nav>
+            <div class="nav-pilula" data-ilha="menu"></div>
             <div class="nav-actions">
-                <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20a%20i8." target="_blank" rel="noopener" class="nav-cta">Falar com a i8</a>
+                <a href="https://app.i8company.com" class="nav-cta nav-cta-app"><span>Abrir o </span>App I8</a>
+                <button type="button" class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
             </div>
         </div>
     </header>
@@ -176,309 +180,170 @@
     <main>
 
         <!-- HERO -->
-        <section class="hero-story">
-            <div class="story-sticky">
-                <div class="hero-video-bg">
-                    <canvas id="hero-canvas"></canvas>
-                    <div class="hero-video-overlay"></div>
+        <section class="capa" id="capa">
+            <div class="container capa-texto">
+                <h1>O marketing da sua empresa em um só aplicativo</h1>
+                <p>Crie no App I8 os vídeos e criativos que divulgam o seu negócio no Instagram, TikTok e YouTube. A postagem automática chega em breve.</p>
+                <div class="capa-acoes">
+                    <a href="https://app.i8company.com" class="btn btn-primary" data-botao="forte">Criar no App I8</a>
+                    <a href="#app" class="btn btn-outline" data-botao="vidro">Ver vídeos do app</a>
                 </div>
-
-                <div class="container story-container">
-                    <div class="story-phrases">
-                        <h1 class="story-phrase active" data-index="0">Seu WhatsApp atendendo <span class="highlight">24 horas por dia</span></h1>
-                        <p class="story-phrase" data-index="1">O agente de IA responde, <span class="highlight">vende e agenda</span></p>
-                        <p class="story-phrase" data-index="2">O CRM mostra em que etapa está <span class="highlight">cada cliente</span></p>
-                        <p class="story-phrase" data-index="3">A automação retoma <span class="highlight">quem parou de responder</span></p>
-                        <p class="story-phrase" data-index="4">A i8 monta, treina e <span class="highlight">entrega funcionando</span></p>
-                    </div>
-
-                    <p class="story-sub">Chatbot com IA, CRM e automações para empresas que atendem e vendem pelo WhatsApp.</p>
-                    <div class="story-actions">
-                        <a href="#planos" class="btn btn-primary">Ver planos e preços</a>
-                        <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20a%20i8." target="_blank" rel="noopener" class="btn btn-outline">Falar com a i8</a>
-                    </div>
-
-                </div>
-                <div class="story-nav">
-                    <div class="nav-dot active" data-index="0"></div>
-                    <div class="nav-dot" data-index="1"></div>
-                    <div class="nav-dot" data-index="2"></div>
-                    <div class="nav-dot" data-index="3"></div>
-                    <div class="nav-dot" data-index="4"></div>
-                </div>
+                <a href="#servicos" class="capa-app">
+                    <strong>Precisa de ajuda para atender e vender?</strong>
+                    <span>A i8 também faz chatbot com IA, CRM, automações e sites.</span>
+                </a>
             </div>
         </section>
 
-        <!-- FATOS DA OFERTA -->
-        <section class="stats-section section">
+        <div class="canais" data-ilha="canais"></div>
+
+        <!-- APP I8 -->
+        <section id="app" class="faixa faixa-app">
             <div class="container">
-                <div class="hero-stats fade-in-up">
-                    <div class="stat-item glass-card">
-                        <h2>24h</h2>
-                        <p>Agente de IA no WhatsApp e no site</p>
-                    </div>
-                    <div class="stat-item glass-card">
-                        <h2>7 a 14 dias</h2>
-                        <p>Prazo habitual de implantação</p>
-                    </div>
-                    <div class="stat-item glass-card">
-                        <h2>R$ 1.500</h2>
-                        <p>Entrega do Bronze, mais R$ 250 por mês</p>
-                    </div>
-                </div>
+                <h2 data-ilha="titulo" data-alinhar="center">Vídeos assim, com a placa do seu negócio</h2>
+                <p class="apoio">Escolha o personagem e o cenário e conte a sua promoção, o seu produto ou a sua história. Arraste para ver os exemplos.</p>
+            </div>
+            <div class="videos-lugar" data-ilha="videos"></div>
+            <div class="container">
+                <a href="https://app.i8company.com" class="btn btn-outline" data-botao="vidro">Quero criar o meu</a>
+                <p class="app-breve">Em breve, a postagem nas suas redes também sai por ele.</p>
             </div>
         </section>
 
-        <!-- SOLUÇÕES -->
-        <section id="servicos" class="section">
+        <!-- CHATBOT -->
+        <section id="servicos" class="faixa faixa-bot">
             <div class="container">
-                <div class="section-header fade-in-up">
-                    <h2>Comece pelo atendimento e cresça até a automação</h2>
-                    <p class="section-desc">O chatbot atende, o CRM organiza e as automações cuidam do que a equipe esquece. Cada plano inclui o anterior.</p>
+                <div class="dupla">
+                    <div>
+                        <h2 data-ilha="titulo">Este é o seu novo atendente</h2>
+                        <p class="apoio">Ele aprende seus preços, horários e regras. Responde no WhatsApp e no site, marca horário, fecha pedido e chama a sua equipe quando o assunto pede uma pessoa.</p>
+                        <a href="chat/" class="btn btn-primary" data-botao="forte">Conhecer o chatbot</a>
+                    </div>
+                    <div class="robo-lugar" data-ilha="robo"></div>
                 </div>
-
-                <div class="services-grid">
-                    <div class="service-card glass-card fade-in-up" style="display: flex; flex-direction: column;">
-                        <div class="service-icon"><i class="ph ph-chat-circle-dots"></i></div>
-                        <h3>Chatbot com IA</h3>
-                        <p style="flex-grow: 1;">Responde no WhatsApp e no site, tira dúvidas, conduz a venda e agenda horários. É o plano Bronze.</p>
-                        <a href="chat/" class="btn btn-primary btn-sm btn-full" style="margin-top: 1.5rem;">Ver o chatbot</a>
-                    </div>
-                    <div class="service-card glass-card fade-in-up delay-1" style="display: flex; flex-direction: column;">
-                        <div class="service-icon"><i class="ph ph-kanban"></i></div>
-                        <h3>CRM</h3>
-                        <p style="flex-grow: 1;">Conversas, funil, pedidos, estoque e financeiro em uma plataforma com a sua marca. É o plano Prata.</p>
-                        <a href="crm/" class="btn btn-primary btn-sm btn-full" style="margin-top: 1.5rem;">Ver o CRM</a>
-                    </div>
-                    <div class="service-card glass-card fade-in-up delay-2" style="display: flex; flex-direction: column;">
-                        <div class="service-icon"><i class="ph ph-arrows-clockwise"></i></div>
-                        <h3>Automações</h3>
-                        <p style="flex-grow: 1;">Follow-up, remarketing, distribuição de leads, nota fiscal e contrato. É o plano Ouro.</p>
-                        <a href="automacoes/" class="btn btn-primary btn-sm btn-full" style="margin-top: 1.5rem;">Ver as automações</a>
-                    </div>
-                    <div class="service-card glass-card fade-in-up" style="display: flex; flex-direction: column;">
-                        <div class="service-icon"><i class="ph ph-browser"></i></div>
-                        <h3>Sites e landing pages</h3>
-                        <p style="flex-grow: 1;">Páginas ligadas ao WhatsApp, ao CRM e ao pixel dos seus anúncios. A partir de R$ 800.</p>
-                        <a href="sites/" class="btn btn-secondary btn-sm btn-full" style="margin-top: 1.5rem;">Ver sites e preços</a>
-                    </div>
-                    <div class="service-card glass-card fade-in-up delay-1" style="display: flex; flex-direction: column;">
-                        <div class="service-icon"><i class="ph ph-film-strip"></i></div>
-                        <h3>App I8</h3>
-                        <p style="flex-grow: 1;">Uma ferramenta completa de marketing para a sua empresa aparecer nas redes toda semana.</p>
-                        <a href="https://app.i8company.com" class="btn btn-secondary btn-sm btn-full" style="margin-top: 1.5rem;">Abrir o App I8</a>
-                    </div>
-                    <div class="service-card glass-card fade-in-up delay-2" style="display: flex; flex-direction: column;">
-                        <div class="service-icon"><i class="ph ph-megaphone"></i></div>
-                        <h3>Tráfego pago</h3>
-                        <p style="flex-grow: 1;">Gestão de anúncios no Meta e no Google para levar gente até o seu WhatsApp. A partir de R$ 500 por mês.</p>
-                        <a href="ads/" class="btn btn-secondary btn-sm btn-full" style="margin-top: 1.5rem;">Ver tráfego pago</a>
-                    </div>
-                </div>
+                <div class="bot-lugar" data-ilha="chatbot"></div>
             </div>
         </section>
 
-        <!-- COMO FUNCIONA NA PRÁTICA -->
-        <section id="por-que-i8" class="section">
+        <!-- CRM -->
+        <section id="crm" class="faixa claro">
             <div class="container">
-                <div class="section-header fade-in-up">
-                    <h2>Um cliente chama às 22h14. Veja o que acontece.</h2>
-                    <p class="section-desc">Exemplo do caminho de uma conversa com o chatbot, o CRM e as automações ligados.</p>
+                <div class="crm-abre">
+                    <h2 data-ilha="titulo">Cada conversa vira um cliente no funil</h2>
+                    <div>
+                        <p class="apoio">Você abre o CRM de manhã e vê quem chamou, o que quer comprar e quanto tem para fechar. Clique em um cliente para mudar a etapa.</p>
+                        <a href="crm/" class="btn btn-primary" data-botao="forte">Ver o CRM por dentro</a>
+                    </div>
                 </div>
+                <div class="crm-lugar" data-ilha="kanban"></div>
+            </div>
+        </section>
 
-                <div class="features-grid">
-                    <div class="feature-card glass-card fade-in-up">
-                        <div class="feature-icon"><i class="ph ph-chat-circle-text"></i></div>
-                        <h3>22h14: chega uma mensagem</h3>
-                        <p>O cliente pergunta preço e horário. O agente responde na hora, com as informações do seu negócio.</p>
+        <!-- AUTOMAÇÕES -->
+        <section id="automacoes" class="faixa faixa-auto">
+            <div class="container dupla">
+                <div>
+                    <h2 data-ilha="titulo">O que ninguém lembra de fazer, sai sozinho</h2>
+                    <p class="apoio">O cliente que sumiu recebe outra mensagem. O lead cai com o vendedor certo. A nota e o contrato saem na hora da venda.</p>
+                    <a href="automacoes/" class="btn btn-primary" data-botao="forte">Ver o que dá para automatizar</a>
+                </div>
+                <div class="auto-lugar" data-ilha="automacoes"></div>
+            </div>
+        </section>
+
+        <!-- SITES -->
+        <section id="sites" class="faixa claro">
+            <div class="container dupla">
+                <div class="vitrine-lugar" data-ilha="vitrine" data-imagem="assets/site-exemplo.webp" data-descricao="Exemplo de site feito pela i8"></div>
+                <div>
+                    <h2 data-ilha="titulo">Um site que manda gente para o seu WhatsApp</h2>
+                    <p class="apoio">Botão de WhatsApp, pixel dos anúncios e versão de celular prontos na entrega.</p>
+                    <div class="precos-linha">
+                        <p><strong>R$ 800</strong> landing page</p>
+                        <p><strong>R$ 1.600</strong> site completo ou loja</p>
                     </div>
-                    <div class="feature-card glass-card fade-in-up delay-1">
-                        <div class="feature-icon"><i class="ph ph-calendar-check"></i></div>
-                        <h3>22h19: horário marcado</h3>
-                        <p>O agente tira a última dúvida e agenda. Se o cliente preferir falar com alguém, a conversa fica para a equipe.</p>
-                    </div>
-                    <div class="feature-card glass-card fade-in-up delay-2">
-                        <div class="feature-icon"><i class="ph ph-kanban"></i></div>
-                        <h3>8h: a equipe abre o CRM</h3>
-                        <p>O contato já está no funil, com o histórico da conversa. Ninguém precisa perguntar tudo de novo.</p>
-                    </div>
-                    <div class="feature-card glass-card fade-in-up">
-                        <div class="feature-icon"><i class="ph ph-arrows-clockwise"></i></div>
-                        <h3>Dias depois: o follow-up sai</h3>
-                        <p>Quem pediu orçamento e sumiu recebe uma nova mensagem sem alguém precisar lembrar.</p>
+                    <div class="abre-acoes">
+                        <a href="sites/" class="btn btn-primary" data-botao="forte">Quero um site assim</a>
+                        <a href="ads/" class="btn btn-outline" data-botao="vidro">Quero anunciar também</a>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- PLANOS -->
-        <section id="planos" class="section">
+        <section id="planos" class="faixa faixa-auto">
             <div class="container">
-                <div class="section-header fade-in-up" style="text-align: center;">
-                    <h2>Bronze atende, Prata organiza, Ouro automatiza</h2>
-                    <p class="section-desc" style="margin-inline: auto;">Você paga a entrega uma vez e uma mensalidade para manter tudo no ar.</p>
-                </div>
-
-                <div class="plans-grid">
-                    <div class="plan-card glass-card fade-in-up">
-                        <p class="plan-tier" style="color: #CD7F32;">Plano Bronze</p>
-                        <h3>Chatbot com IA</h3>
-                        <div class="plan-price">
-                            <span class="currency">R$</span>
-                            <span class="amount">1.500</span>
-                            <span class="period" style="display: block;">na entrega + R$ 250 por mês</span>
-                        </div>
-                        <ul class="plan-features">
-                            <li><i class="ph ph-check-circle"></i> Agente de IA 24 horas no WhatsApp e no site</li>
-                            <li><i class="ph ph-check-circle"></i> Fluxo de conversa feito para vender e agendar</li>
-                            <li><i class="ph ph-check-circle"></i> Contatos salvos em um banco de dados que é seu</li>
-                            <li><i class="ph ph-check-circle"></i> Suporte para correções e melhorias</li>
-                        </ul>
-                        <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20no%20plano%20Bronze%20(chatbot%20com%20IA)." target="_blank" rel="noopener" class="btn btn-secondary btn-full">Quero o Bronze</a>
-                    </div>
-                    <div class="plan-card glass-card popular fade-in-up delay-1">
-                        <div class="popular-badge">Recomendado</div>
-                        <p class="plan-tier" style="color: #C0C0C0;">Plano Prata</p>
-                        <h3>Chatbot + CRM</h3>
-                        <div class="plan-price">
-                            <span class="currency">R$</span>
-                            <span class="amount">2.900</span>
-                            <span class="period" style="display: block;">na entrega + R$ 350 por mês</span>
-                        </div>
-                        <ul class="plan-features">
-                            <li><i class="ph ph-check-circle"></i> Tudo do Bronze</li>
-                            <li><i class="ph ph-check-circle"></i> CRM com a sua marca e o seu domínio</li>
-                            <li><i class="ph ph-check-circle"></i> WhatsApp, Instagram e Facebook na mesma tela</li>
-                            <li><i class="ph ph-check-circle"></i> Funil de vendas visual para a equipe</li>
-                            <li><i class="ph ph-check-circle"></i> Financeiro, estoque e etiquetas de envio</li>
-                            <li><i class="ph ph-check-circle"></i> Avisos de rastreio e de agenda</li>
-                        </ul>
-                        <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20no%20plano%20Prata%20(chatbot%20%2B%20CRM)." target="_blank" rel="noopener" class="btn btn-primary btn-full">Quero o Prata</a>
-                    </div>
-                    <div class="plan-card glass-card fade-in-up delay-2">
-                        <p class="plan-tier" style="color: #FFD700;">Plano Ouro</p>
-                        <h3>Chatbot + CRM + automações</h3>
-                        <div class="plan-price">
-                            <span class="currency">R$</span>
-                            <span class="amount">4.500</span>
-                            <span class="period" style="display: block;">na entrega + R$ 450 por mês</span>
-                        </div>
-                        <ul class="plan-features">
-                            <li><i class="ph ph-check-circle"></i> Tudo do Prata</li>
-                            <li><i class="ph ph-check-circle"></i> Follow-up e remarketing automáticos</li>
-                            <li><i class="ph ph-check-circle"></i> Leads qualificados e distribuídos entre os vendedores</li>
-                            <li><i class="ph ph-check-circle"></i> UTMs e integração com Meta Ads e Google Ads</li>
-                            <li><i class="ph ph-check-circle"></i> Nota fiscal e contrato automáticos</li>
-                            <li><i class="ph ph-check-circle"></i> Servidor VPS dedicado</li>
-                        </ul>
-                        <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20no%20plano%20Ouro%20(chatbot%20%2B%20CRM%20%2B%20automa%C3%A7%C3%B5es)." target="_blank" rel="noopener" class="btn btn-secondary btn-full">Quero o Ouro</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SITES E APP -->
-        <section id="app" class="section">
-            <div class="container">
-                <div class="section-header fade-in-up">
-                    <h2>Seu site traz o cliente. Seus vídeos chamam a atenção dele.</h2>
-                    <p class="section-desc">Dois produtos que funcionam sozinhos ou junto com qualquer plano.</p>
-                </div>
-
-                <div class="plans-grid">
-                    <div class="plan-card glass-card fade-in-up">
-                        <p class="plan-tier">Sites e landing pages</p>
-                        <h3>Uma página que leva o visitante até o seu WhatsApp</h3>
-                        <ul class="plan-features">
-                            <li><i class="ph ph-check-circle"></i> Landing page por R$ 800</li>
-                            <li><i class="ph ph-check-circle"></i> Site institucional ou loja virtual por R$ 1.600</li>
-                            <li><i class="ph ph-check-circle"></i> Botão de WhatsApp e pixel já instalados</li>
-                            <li><i class="ph ph-check-circle"></i> Funciona bem no celular</li>
-                        </ul>
-                        <a href="sites/" class="btn btn-secondary btn-full">Ver sites e preços</a>
-                    </div>
-                    <div class="plan-card glass-card fade-in-up delay-1">
-                        <p class="plan-tier">App I8</p>
-                        <h3>O marketing da sua empresa em uma ferramenta completa</h3>
-                        <ul class="plan-features">
-                            <li><i class="ph ph-check-circle"></i> Vídeos para divulgar produtos, serviços e promoções</li>
-                            <li><i class="ph ph-check-circle"></i> Conteúdo para Instagram, TikTok e YouTube</li>
-                            <li><i class="ph ph-check-circle"></i> Feito por você, na hora em que precisar</li>
-                            <li><i class="ph ph-check-circle"></i> Abre no navegador, sem instalar nada</li>
-                        </ul>
-                        <a href="https://app.i8company.com" class="btn btn-secondary btn-full">Abrir o App I8</a>
-                    </div>
+                <h2 data-ilha="titulo">Bronze atende, Prata organiza, Ouro automatiza</h2>
+                <p class="apoio">Você paga a entrega uma vez e uma mensalidade para manter tudo no ar. A implantação costuma levar de 7 a 14 dias.</p>
+                <div class="planos-grade">
+                    <article class="plano" data-ilha="cartao" data-cor="#e79a5b" style="--medalha: linear-gradient(160deg,#f0b27c,#a35a22)">
+                        <h3 class="plano-nome">Bronze</h3>
+                        <div class="plano-valor"><span>R$</span><span data-preco="1500">1.500</span></div>
+                        <p class="plano-mensal">na entrega, mais R$ 250 por mês</p>
+                        <ul><li>Agente de IA 24 horas no WhatsApp e no site</li><li>Fluxo de conversa feito para vender e agendar</li><li>Contatos salvos em um banco de dados que é seu</li><li>Suporte para correções e melhorias</li></ul>
+                        <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20no%20plano%20Bronze%20(chatbot%20com%20IA)." target="_blank" rel="noopener" class="btn btn-primary btn-full" data-plano-botao="vidro">Começar com o chatbot</a>
+                    </article>
+                    <article class="plano" data-ilha="cartao" data-cor="#d9ccff" style="--medalha: linear-gradient(160deg,#ffffff,#9a9db0)" data-destaque>
+                        <h3 class="plano-nome">Prata<small>Recomendado</small></h3>
+                        <div class="plano-valor"><span>R$</span><span data-preco="2900">2.900</span></div>
+                        <p class="plano-mensal">na entrega, mais R$ 350 por mês</p>
+                        <ul><li>Tudo do Bronze</li><li>CRM com a sua marca e o seu domínio</li><li>WhatsApp, Instagram e Facebook na mesma tela</li><li>Funil de vendas visual para a equipe</li><li>Financeiro, estoque e etiquetas de envio</li><li>Avisos de rastreio e de agenda</li></ul>
+                        <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20no%20plano%20Prata%20(chatbot%20%2B%20CRM)." target="_blank" rel="noopener" class="btn btn-primary btn-full" data-plano-botao="forte">Organizar minhas vendas</a>
+                    </article>
+                    <article class="plano" data-ilha="cartao" data-cor="#ffd34d" style="--medalha: linear-gradient(160deg,#ffe58a,#c98a00)">
+                        <h3 class="plano-nome">Ouro</h3>
+                        <div class="plano-valor"><span>R$</span><span data-preco="4500">4.500</span></div>
+                        <p class="plano-mensal">na entrega, mais R$ 450 por mês</p>
+                        <ul><li>Tudo do Prata</li><li>Follow-up e remarketing automáticos</li><li>Leads qualificados e distribuídos entre os vendedores</li><li>UTMs e integração com Meta Ads e Google Ads</li><li>Nota fiscal e contrato automáticos</li><li>Servidor VPS dedicado</li></ul>
+                        <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20interesse%20no%20plano%20Ouro%20(chatbot%20%2B%20CRM%20%2B%20automa%C3%A7%C3%B5es)." target="_blank" rel="noopener" class="btn btn-primary btn-full" data-plano-botao="vidro">Automatizar minha empresa</a>
+                    </article>
                 </div>
             </div>
         </section>
 
         <!-- FAQ -->
-        <section id="faq" class="section">
-            <div class="container narrow">
-                <div class="section-header fade-in-up">
-                    <h2>Dúvidas de quem está avaliando</h2>
-                </div>
-
+        <section id="faq" class="faixa claro">
+            <div class="container duvidas">
+                <h2>Antes de você perguntar</h2>
                 <div class="faq-accordion fade-in-up">
                     <div class="faq-item glass-card">
-                        <div class="faq-question">
-                            <span>O que o agente de IA sabe responder?</span>
-                            <i class="ph ph-caret-down"></i>
-                        </div>
+                        <button type="button" class="faq-question" aria-expanded="false"><span>O que o agente de IA sabe responder?</span><i class="ph-bold ph-caret-down" aria-hidden="true"></i></button>
                         <div class="faq-answer">
                             <p>Ele responde com base no que você passa na implantação: produtos, serviços, preços, horários, regras e tom de voz. Quando algo muda, a gente atualiza.</p>
                         </div>
                     </div>
                     <div class="faq-item glass-card">
-                        <div class="faq-question">
-                            <span>Funciona no número de WhatsApp que eu já uso?</span>
-                            <i class="ph ph-caret-down"></i>
-                        </div>
+                        <button type="button" class="faq-question" aria-expanded="false"><span>Funciona no número de WhatsApp que eu já uso?</span><i class="ph-bold ph-caret-down" aria-hidden="true"></i></button>
                         <div class="faq-answer">
                             <p>Na maioria dos casos, sim. Antes de fechar, verificamos o seu número e explicamos como fica a conexão.</p>
                         </div>
                     </div>
                     <div class="faq-item glass-card">
-                        <div class="faq-question">
-                            <span>Qual é a diferença entre Bronze, Prata e Ouro?</span>
-                            <i class="ph ph-caret-down"></i>
-                        </div>
+                        <button type="button" class="faq-question" aria-expanded="false"><span>Qual é a diferença entre Bronze, Prata e Ouro?</span><i class="ph-bold ph-caret-down" aria-hidden="true"></i></button>
                         <div class="faq-answer">
                             <p>O Bronze é o chatbot com IA. O Prata soma o CRM, para a equipe acompanhar cada cliente. O Ouro soma as automações, como follow-up e distribuição de leads.</p>
                         </div>
                     </div>
                     <div class="faq-item glass-card">
-                        <div class="faq-question">
-                            <span>Posso começar no Bronze e mudar depois?</span>
-                            <i class="ph ph-caret-down"></i>
-                        </div>
+                        <button type="button" class="faq-question" aria-expanded="false"><span>Posso começar no Bronze e mudar depois?</span><i class="ph-bold ph-caret-down" aria-hidden="true"></i></button>
                         <div class="faq-answer">
                             <p>Pode. Os planos se somam: o Prata inclui o Bronze, e o Ouro inclui o Prata.</p>
                         </div>
                     </div>
                     <div class="faq-item glass-card">
-                        <div class="faq-question">
-                            <span>Em quanto tempo fica pronto?</span>
-                            <i class="ph ph-caret-down"></i>
-                        </div>
+                        <button type="button" class="faq-question" aria-expanded="false"><span>Em quanto tempo fica pronto?</span><i class="ph-bold ph-caret-down" aria-hidden="true"></i></button>
                         <div class="faq-answer">
                             <p>A implantação costuma levar de 7 a 14 dias. O prazo depende do plano e da quantidade de informação para treinar o agente.</p>
                         </div>
                     </div>
                     <div class="faq-item glass-card">
-                        <div class="faq-question">
-                            <span>Preciso entender de tecnologia?</span>
-                            <i class="ph ph-caret-down"></i>
-                        </div>
+                        <button type="button" class="faq-question" aria-expanded="false"><span>Preciso entender de tecnologia?</span><i class="ph-bold ph-caret-down" aria-hidden="true"></i></button>
                         <div class="faq-answer">
                             <p>Não. A i8 configura, integra e treina. Você revisa as respostas antes de o agente começar a atender.</p>
                         </div>
                     </div>
                     <div class="faq-item glass-card">
-                        <div class="faq-question">
-                            <span>A i8 ainda produz criativos?</span>
-                            <i class="ph ph-caret-down"></i>
-                        </div>
+                        <button type="button" class="faq-question" aria-expanded="false"><span>A i8 ainda produz criativos?</span><i class="ph-bold ph-caret-down" aria-hidden="true"></i></button>
                         <div class="faq-answer">
                             <p>Agora os criativos são feitos no App I8, a ferramenta de marketing da i8. Você acessa com a sua conta e cria quando precisar.</p>
                         </div>
@@ -488,12 +353,12 @@
         </section>
 
         <!-- CONTATO -->
-        <section id="contato" class="section">
+        <section id="contato" class="faixa">
             <div class="container narrow">
                 <div class="section-header fade-in-up" style="text-align: center;">
                     <h2>Conte como você atende hoje</h2>
                     <p class="section-desc" style="margin-inline: auto;">A i8 responde em até 24 horas e indica o plano que faz sentido para o seu caso.</p>
-                    <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20a%20i8." target="_blank" rel="noopener" class="btn btn-primary" style="margin-top: 1.5rem;"><i class="ph ph-whatsapp-logo"></i> Chamar no WhatsApp</a>
+                    <a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20a%20i8." target="_blank" rel="noopener" class="btn btn-primary" data-botao="forte" data-icone="whatsapp-logo">Falar agora no WhatsApp</a>
                 </div>
 
                 <div class="form-wrapper glass-card fade-in-up">
@@ -549,9 +414,7 @@
                                 <textarea id="mensagem" name="mensagem" placeholder="Ex.: recebo umas 40 mensagens por dia e respondo sozinho..." rows="4"></textarea>
                             </div>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-full" id="submit-btn" style="height: 54px; font-size: 1.1rem;">
-                            Enviar e receber contato <i class="ph ph-paper-plane-tilt"></i>
-                        </button>
+                        <button type="submit" class="btn btn-primary btn-full" id="submit-btn">Quero receber o contato da i8</button>
                     </form>
 
                     <div id="form-success" class="form-feedback" style="display: none;">
@@ -569,8 +432,8 @@
         <div class="container footer-grid">
             <div class="footer-brand">
                 <a href="#" class="logo">
-                    <img src="assets/i8logo.png" alt="i8 Company">
-                    <span id="text-logo">Company</span>
+                    <img src="assets/i8.webp" width="390" height="512" alt="i8" loading="lazy">
+                    <span class="logo-nome">Company</span>
                 </a>
                 <p>Chatbot com IA, CRM e automações para empresas que atendem e vendem pelo WhatsApp.</p>
                 <div class="social-links">
@@ -592,7 +455,7 @@
                 <h4>Contato</h4>
                 <p><a href="https://wa.me/5551980170073?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20falar%20com%20a%20i8." target="_blank" rel="noopener">WhatsApp (51) 98017-0073</a></p>
                 <p>admi8company@gmail.com</p>
-                <a href="#contato" class="btn btn-outline btn-full" style="margin-top: 1rem;">Preencher formulário</a>
+                <a href="#contato" class="btn btn-outline btn-full" style="margin-top: 1rem;">Deixar meus dados</a>
             </div>
         </div>
         <div class="container footer-bottom">
@@ -605,6 +468,8 @@
     <script src="js/supabase.js"></script>
     <script src="js/form-handler.js"></script>
     <script src="js/main.js"></script>
+    <script type="module" src="js/capa.js"></script>
+    <script type="module" src="js/site/site.js"></script>
 </body>
 
 </html>

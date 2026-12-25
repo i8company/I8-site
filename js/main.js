@@ -1,17 +1,27 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Navbar Scroll Effect
+    // 1. Barra do topo e menu do celular
     const navbar = document.querySelector('.navbar');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            navbar.style.background = 'rgba(3, 5, 12, 0.9)';
-            navbar.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.3)';
-            navbar.style.borderBottom = '1px solid rgba(255, 255, 255, 0.1)';
-        } else {
-            navbar.style.background = 'rgba(3, 5, 12, 0.7)';
-            navbar.style.boxShadow = 'none';
-            navbar.style.borderBottom = '1px solid rgba(255, 255, 255, 0.08)';
+    const marcarRolagem = () => navbar.classList.toggle('rolou', window.scrollY > 24);
+    window.addEventListener('scroll', marcarRolagem, { passive: true });
+    marcarRolagem();
+
+    const botaoMenu = navbar.querySelector('.nav-toggle');
+    const menu = document.getElementById('menu');
+    const abrirMenu = (aberto) => {
+        navbar.classList.toggle('menu-aberto', aberto);
+        document.body.classList.toggle('sem-rolagem', aberto);
+        botaoMenu.setAttribute('aria-expanded', String(aberto));
+        botaoMenu.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+    };
+    botaoMenu.addEventListener('click', () => abrirMenu(botaoMenu.getAttribute('aria-expanded') !== 'true'));
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) abrirMenu(false); });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navbar.classList.contains('menu-aberto')) {
+            abrirMenu(false);
+            botaoMenu.focus();
         }
     });
+    window.matchMedia('(min-width: 992px)').addEventListener('change', () => abrirMenu(false));
 
     // 2. FAQ Accordion Logic
     const faqItems = document.querySelectorAll('.faq-item');
@@ -21,10 +31,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const isActive = item.classList.contains('active');
             
             // Close other items
-            faqItems.forEach(i => i.classList.remove('active'));
+            faqItems.forEach(i => {
+                i.classList.remove('active');
+                i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+            });
             
             if (!isActive) {
                 item.classList.add('active');
+                question.setAttribute('aria-expanded', 'true');
             }
         });
     });
@@ -45,25 +59,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.fade-in, .fade-in-up, .slide-in-left, .slide-in-right').forEach(el => observer.observe(el));
 
-    // 4. Smooth scrolling for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const href = this.getAttribute('href');
-            if(href !== '#' && href.startsWith('#')) {
-                e.preventDefault();
-                const targetElement = document.querySelector(href);
-                
-                if (targetElement) {
-                    const navbarHeight = document.querySelector('.navbar').offsetHeight;
-                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - (navbarHeight + 20);
-                    
-                    window.scrollTo({
-                        top: targetPosition,
-                        behavior: 'smooth'
-                    });
-                }
-            }
-        });
+    // 4. Rolagem suave nos links da própria página (vale também para os botões criados depois)
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href^="#"]');
+        if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        const id = link.getAttribute('href').slice(1);
+        const alvo = id ? document.getElementById(id) : document.body;
+        if (!alvo) return;
+        e.preventDefault();
+        const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const topo = id ? alvo.getBoundingClientRect().top + window.scrollY - navbar.offsetHeight + 1 : 0;
+        window.scrollTo({ top: topo, behavior: suave ? 'smooth' : 'auto' });
+        history.replaceState(null, '', id ? '#' + id : location.pathname);
     });
 
     // 5. Phone Mask
@@ -83,113 +90,5 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             e.target.value = v;
         });
-    }
-
-    // 7. Canvas Scroll Scrubbing Logic (High Resolution)
-    const canvas = document.getElementById('hero-canvas');
-    const context = canvas?.getContext('2d');
-    
-    if (canvas && context) {
-        const frameCount = 90;
-        const currentFrame = index => (
-            `assets/hero-sequence/frame_${index.toString().padStart(3, '0')}.jpg`
-        );
-
-        const images = [];
-        const frameData = { frame: 0 };
-        let targetProgress = 0;
-        let currentProgress = 0;
-
-        // Preload images
-        for (let i = 0; i < frameCount; i++) {
-            const img = new Image();
-            img.src = currentFrame(i);
-            images.push(img);
-        }
-
-        const render = () => {
-            const img = images[frameData.frame];
-            if (!img || !img.complete) return;
-
-            // Handle aspect ratio (cover effect)
-            const dpr = window.devicePixelRatio || 1;
-            const canvasWidth = canvas.width;
-            const canvasHeight = canvas.height;
-            const imgWidth = img.width;
-            const imgHeight = img.height;
-            
-            const ratio = Math.max(canvasWidth / imgWidth, canvasHeight / imgHeight);
-            const newWidth = imgWidth * ratio;
-            const newHeight = imgHeight * ratio;
-            const x = (canvasWidth - newWidth) / 2;
-            const y = (canvasHeight - newHeight) / 2;
-
-            context.clearRect(0, 0, canvasWidth, canvasHeight);
-            context.drawImage(img, x, y, newWidth, newHeight);
-        };
-
-        const updateCanvasSize = () => {
-            const dpr = window.devicePixelRatio || 1;
-            canvas.width = window.innerWidth * dpr;
-            canvas.height = window.innerHeight * dpr;
-            render();
-        };
-
-        window.addEventListener('resize', updateCanvasSize);
-        updateCanvasSize();
-
-        const heroStory = document.querySelector('.hero-story');
-        const phrases = document.querySelectorAll('.story-phrase');
-        const dots = document.querySelectorAll('.nav-dot');
-
-        let lastPhraseIndex = -1;
-
-        const scrubAnimation = () => {
-            if (!heroStory) return;
-            
-            const scrollStart = heroStory.offsetTop;
-            const scrollEnd = scrollStart + heroStory.offsetHeight - window.innerHeight;
-            const scrollPos = window.scrollY;
-            
-            let progress = (scrollPos - scrollStart) / (scrollEnd - scrollStart);
-            targetProgress = Math.min(Math.max(progress, 0), 1);
-            
-            // Smooth interpolation (lerp)
-            currentProgress += (targetProgress - currentProgress) * 0.15;
-            
-            // Sync Frame
-            const frameIndex = Math.min(
-                Math.floor(currentProgress * (frameCount - 1)),
-                frameCount - 1
-            );
-            
-            if (frameData.frame !== frameIndex) {
-                frameData.frame = frameIndex;
-                render();
-            }
-
-            // Sync Phrases & Dots - Only update if changed
-            const phraseIndex = Math.min(Math.floor(targetProgress * phrases.length), phrases.length - 1);
-            
-            if (phraseIndex !== lastPhraseIndex) {
-                lastPhraseIndex = phraseIndex;
-                
-                phrases.forEach((phrase, index) => {
-                    phrase.classList.toggle('active', index === phraseIndex);
-                });
-
-                dots.forEach((dot, index) => {
-                    dot.classList.toggle('active', index === phraseIndex);
-                });
-            }
-            
-            requestAnimationFrame(scrubAnimation);
-        };
-
-        // Start animation loop
-        requestAnimationFrame(scrubAnimation);
-        
-        // Initial render when first image loads
-        images[0].onload = render;
     }
 });

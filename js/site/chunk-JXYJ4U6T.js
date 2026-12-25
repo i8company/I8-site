@@ -1,0 +1,1 @@
+import{c,d as u}from"./chunk-X6IWDTA3.js";var e=c(u()),v=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;function a(t,r="0px"){let[o,n]=(0,e.useState)(!1);return(0,e.useEffect)(()=>{let s=new IntersectionObserver(([i])=>n(i.isIntersecting),{rootMargin:r,threshold:.15});return s.observe(t.current),()=>s.disconnect()},[t,r]),o}export{v as a,a as b};
