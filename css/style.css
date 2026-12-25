@@ -875,6 +875,7 @@ a {
 @media (max-width: 768px) {
     .container { padding: 0 1.5rem; }
     .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: auto; }
     .footer-grid { grid-template-columns: 1fr; gap: 3rem; }
     .form-wrapper { padding: 2.5rem 1.5rem; }
     .logo img { height: 42px; }
