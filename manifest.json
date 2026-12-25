@@ -1,7 +1,7 @@
 {
   "name": "i8 Company",
   "short_name": "i8",
-  "description": "Seu negócio no piloto automático com Inteligência Artificial",
+  "description": "Chatbot com IA, CRM e automações para empresas que atendem e vendem pelo WhatsApp.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#03050C",
