@@ -895,12 +895,14 @@ export const criarCapa = (container, {
       const s = settingsRef.current;
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       if (last && state.intro > INTRO_SECONDS) medirRitmo(now - last);
+      // A entrada segue o tempo real, para não se arrastar em aparelhos lentos.
+      const passou = last ? Math.min(0.5, (now - last) / 1000) : dt;
       last = now;
       const moving = !s.paused && !reduce && !ritmo.parado;
       if (moving) {
         state.frame += 1;
         state.clock += dt;
-        state.intro += dt;
+        state.intro += passou;
         state.swell += dt * s.speed;
         state.lights += dt * s.speed * 0.6;
         const travel = 3 * Math.max(s.pulseSpeed, 0.05) + 1.2;
