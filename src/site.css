@@ -280,3 +280,66 @@
     .plano-luz { padding: 1.3rem !important; }
     .plano-nome small { font-size: 0.85rem; }
 }
+
+/* ─── ESCALA NO COMPUTADOR (o celular não usa nada daqui) ─── */
+@media (min-width: 992px) {
+    :root { --max-width: 1140px; --altura-barra: 68px; }
+    .logo img { height: 40px; }
+    .logo-nome { font-size: 1.2rem; }
+    .capa .capa-texto { min-height: max(540px, 100svh); }
+    .capa h1 { font-size: clamp(3rem, 4.9vw, 5.2rem); }
+    .capa p { margin: 1.2rem 0 1.6rem; font-size: 1.08rem; }
+    .capa-app { margin-top: 1.5rem; }
+    .bt { min-height: 50px; padding: 0 1.4rem !important; font-size: 1rem !important; }
+    .canais { padding: 1.5rem 0; min-height: 82px; }
+    .canal { font-size: 1.15rem; }
+    .canal i { font-size: 1.6rem; }
+
+    .faixa { padding: clamp(60px, 6vw, 110px) 0; }
+    .faixa h2 { font-size: clamp(2.2rem, 3.7vw, 3.7rem); }
+    .faixa .apoio { margin-top: 1.1rem; margin-bottom: 1.6rem; font-size: 1.08rem; }
+
+    .faixa-app { padding-bottom: 56px; }
+    .faixa-app h2 { max-width: 24ch; }
+    .faixa-app .apoio { max-width: 62ch; margin-bottom: 0; }
+    .videos-lugar { height: clamp(400px, 34vw, 520px); margin: 0 0 1.2rem; }
+
+    .robo-lugar { height: clamp(340px, 33vw, 480px); }
+    .bot-lugar { min-height: 520px; margin-top: 2rem; }
+    .bot-cena { grid-template-columns: minmax(0, 1fr) 330px; }
+    .bot-rota .agent-relay { font-size: 16px; }
+    .bot-rota .agent-relay__source { width: 76px; height: 76px; border-radius: 24px; }
+    .bot-rota .agent-relay__source svg { width: 34px; height: 34px; }
+    .zap { height: 520px; border-radius: 38px; border-width: 8px; }
+    .zap-balao { font-size: 0.93rem; }
+
+    .crm-lugar { min-height: 540px; margin-top: 2rem; }
+    .crm-janela { min-height: 540px; }
+    .crm-topo { padding: 0.85rem 1.3rem; }
+    .crm-colunas { gap: 0.8rem; padding: 1rem 1.2rem 1.2rem; }
+    .crm-cartao { padding: 0.7rem; }
+
+    .auto-lugar { min-height: 410px; }
+    .auto-cena { gap: 0.7rem; }
+
+    .planos-grade { gap: 1.1rem; margin-top: 2.2rem; }
+    .plano-luz { padding: 1.7rem !important; }
+    .plano-nome { font-size: 1.3rem; }
+    .plano-valor { margin-top: 1.1rem; min-height: 60px; font-size: 46px; }
+    .plano ul { margin: 1.1rem 0 1.5rem; }
+
+    .claro .faq-question { padding: 1.1rem 0; font-size: 1.05rem; }
+    .claro .faq-answer { font-size: 1rem; }
+    .form-wrapper { padding: 2.6rem; }
+    .form-group input, .form-group textarea { padding: 0.8rem 0.9rem; }
+    #submit-btn { height: 54px; }
+    .footer { padding: 64px 0 32px; }
+    .footer-grid { margin-bottom: 2.5rem; }
+
+    .abre { padding-top: calc(var(--altura-barra) + clamp(32px, 4vw, 64px)); }
+    .abre h1 { font-size: clamp(2.6rem, 4.3vw, 4.3rem); }
+    .lista-forte { gap: 2.2rem 2rem; margin-top: 2.4rem; }
+    .lista-forte i { width: 54px; height: 62px; margin-bottom: 0.9rem; font-size: 1.6rem; }
+    .lista-forte h3 { font-size: 1.25rem; }
+    .publico span { padding: 0.65rem 1.1rem; font-size: 1rem; }
+}

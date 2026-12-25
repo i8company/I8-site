@@ -20,11 +20,11 @@ const VIDEOS = [
 export default function Videos({ base }) {
   const raiz = useRef(null);
   const visivel = usarVisivel(raiz);
-  const [largura, setLargura] = useState(() => (innerWidth < 700 ? 190 : 250));
+  const [largura, setLargura] = useState(() => (innerWidth < 700 ? 190 : innerWidth < 992 ? 250 : 200));
   const itens = useRef(VIDEOS.map(([nome, title]) => ({ src: `${base}assets/app/${nome}.webp`, video: `${base}assets/app/${nome}.mp4`, title, alt: title }))).current;
 
   useEffect(() => {
-    const ajustar = () => setLargura(innerWidth < 700 ? 190 : 250);
+    const ajustar = () => setLargura(innerWidth < 700 ? 190 : innerWidth < 992 ? 250 : 200);
     addEventListener('resize', ajustar);
     return () => removeEventListener('resize', ajustar);
   }, []);

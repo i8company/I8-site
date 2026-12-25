@@ -15,7 +15,7 @@ export default function Cartao({ html, cor }) {
       raizes.push(r);
     };
     dentro.current.querySelectorAll('[data-preco]').forEach((el) => {
-      montar(el, <Counter value={Number(el.dataset.preco)} locale="pt-BR" fontSize={58} fontWeight={650} fade={0} duration={1.1} />);
+      montar(el, <Counter value={Number(el.dataset.preco)} locale="pt-BR" fontSize={innerWidth < 992 ? 58 : 46} fontWeight={650} fade={0} duration={1.1} />);
     });
     dentro.current.querySelectorAll('[data-plano-botao]').forEach((a) => {
       const caixa = document.createElement('span');
