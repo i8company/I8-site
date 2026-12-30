@@ -73,6 +73,10 @@ document.addEventListener('DOMContentLoaded', () => {
         history.replaceState(null, '', id ? '#' + id : location.pathname);
     });
 
+    // Nas políticas, a aba da página atual começa visível no celular
+    const abaAtual = document.querySelector('.politicas-nav [aria-current]');
+    if (abaAtual) abaAtual.parentElement.scrollLeft = abaAtual.offsetLeft - 24;
+
     // 5. Phone Mask
     const telInput = document.getElementById('telefone');
     if (telInput) {

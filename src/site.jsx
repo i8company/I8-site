@@ -13,7 +13,13 @@ const ILHAS = {
   videos: () => import('./ilhas/Videos.jsx'),
   cartao: () => import('./ilhas/Cartao.jsx'),
   vitrine: () => import('./ilhas/Vitrine.jsx'),
-  titulo: () => import('./ilhas/Titulo.jsx')
+  titulo: () => import('./ilhas/Titulo.jsx'),
+  malha: () => import('./ilhas/Malha.jsx'),
+  indice: () => import('./ilhas/Indice.jsx'),
+  moedas: () => import('./ilhas/Moedas.jsx'),
+  etapas: () => import('./ilhas/Etapas.jsx'),
+  pasta: () => import('./ilhas/Pasta.jsx'),
+  quadro: () => import('./ilhas/Quadro.jsx')
 };
 
 const base = new URL('../../', import.meta.url).href;

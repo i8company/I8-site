@@ -9,6 +9,12 @@
 @import './components/StarBorder.css';
 @import './components/TiltedCard.css';
 @import './components/LatticeLoader.css';
+@import './components/StatusMark.css';
+@import './components/RubberSegment.css';
+@import './components/ShapeGrid.css';
+@import './components/LineSidebar.css';
+@import './components/Stepper.css';
+@import './components/Folder.css';
 
 /* ─── BOTÕES ─── */
 .botao-caixa { display: inline-flex; max-width: 100%; }
@@ -279,6 +285,89 @@
     .bt-seta { display: none; }
     .plano-luz { padding: 1.3rem !important; }
     .plano-nome small { font-size: 0.85rem; }
+}
+
+/* ─── POLÍTICAS ─── */
+.politica-abre .container { position: relative; }
+.malha-lugar { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.malha { width: 100%; height: 100%; }
+@media (min-width: 992px) { .malha { -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.28) 42%, #000 56%); mask-image: linear-gradient(90deg, rgba(0,0,0,.28) 42%, #000 56%); } }
+@media (max-width: 991px) { .malha { opacity: 0.4; } }
+.visual { min-height: 380px; min-width: 0; display: grid; align-items: center; }
+.visual > * { min-width: 0; }
+.politicas-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.politicas-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 12px; background: #fff; color: #2b1457; font: 600 1rem var(--fonte-titulo); }
+.politicas-nav a:hover { background: #dccdf7; }
+.politicas-nav a[aria-current] { background: #6a2be6; color: #fff; }
+.leitura { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.indice { position: sticky; top: calc(var(--altura-barra) + 24px); }
+.indice [data-ilha] > a { display: block; padding: 0.5rem 0; color: #57496f; }
+.indice .line-sidebar__label a { color: inherit; }
+.indice .line-sidebar__item[aria-current] a { font-weight: 600; }
+.politica { max-width: 70ch; font-size: 1.08rem; line-height: 1.65; color: #3d2f56; }
+.politica > h2 { color: #1d1034; }
+.politica .versao { margin-top: 0.9rem; color: #6a5c84; }
+.politica section { margin-top: 3rem; scroll-margin-top: calc(var(--altura-barra) + 24px); }
+.politica h3 { margin-bottom: 0.9rem; font-size: 1.6rem; line-height: 1.15; letter-spacing: -0.03em; color: #1d1034; }
+.politica p + p, .politica ul + p, .politica div + p, .politica p + ul, .politica p + .destaque { margin-top: 1rem; }
+.politica ul { list-style: none; }
+.politica li { position: relative; padding: 0.3rem 0 0.3rem 1.7rem; }
+.politica li::before { content: ''; position: absolute; left: 0; top: 0.95em; width: 11px; height: 12.6px; clip-path: var(--hexagono); background: #7a3ff2; }
+.politica section a:not(.bt):not(.btn), .form-aviso a { color: #5a22c9; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.politica .tabela th, .politica .tabela td { padding-right: 1.2rem; border-color: #cfc0ec; vertical-align: top; font-size: 1rem; line-height: 1.45; }
+.politica .tabela th { color: #6a5c84; }
+.politica .tabela td:first-child { font-weight: 600; color: #1d1034; }
+.destaque { padding: 1.4rem 1.6rem; border-radius: 18px; background: #dccdf7; color: #2b1457; }
+.destaque + .destaque { margin-top: 0.8rem; }
+.destaque strong { display: block; margin-bottom: 0.3rem; font: 700 1.25rem/1.25 var(--fonte-titulo); letter-spacing: -0.02em; }
+.convite { margin-top: 1.6rem; padding: clamp(1.6rem, 4vw, 2.4rem); border-radius: 24px; background: radial-gradient(80% 120% at 90% 0%, #6a2be6, transparent 70%), #26144d; color: #e3d6ff; }
+.politica .convite h3 { color: #fff; }
+.convite .botao-caixa { margin-top: 1.4rem; }
+.publico a { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.3rem; border-radius: 14px; background: #fff; color: #2b1457; font-weight: 600; font-size: 1.05rem; transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.25, 1), background-color 0.2s; }
+.publico a:hover { transform: translateY(-4px); background: #dccdf7; }
+.form-aviso { margin-top: 1rem; text-align: center; font-size: 0.95rem; color: var(--text-muted); }
+.form-aviso a { color: #c9a6ff; }
+
+.rubber-segment { --rs-font: 15px !important; }
+.moedas, .quadro { width: 100%; max-width: 480px; margin-inline: auto; }
+.moedas { padding: 1.8rem; border-radius: 28px; background: #1f1439; box-shadow: 0 40px 80px -40px #000, inset 0 0 0 1px rgba(214, 200, 240, 0.14); }
+.moedas .rubber-segment, .quadro .rubber-segment { display: grid; }
+.moedas-saldo { display: flex; align-items: center; gap: 1.4rem; margin: 1.6rem 0 1.4rem; }
+.moeda { display: grid; place-items: center; flex: none; width: 92px; height: 104px; clip-path: var(--hexagono); background: linear-gradient(150deg, #fff1ad, #ffc93d 40%, #b97800); }
+.moeda img { width: 40px; filter: brightness(0.25) sepia(1); }
+.moedas-numero { font-family: var(--fonte-titulo); line-height: 1; }
+.moedas-numero small { display: block; font: 400 1rem var(--fonte-corpo); color: #cfc3e6; }
+.moedas-passos { list-style: none; display: grid; gap: 0.7rem; }
+.moedas-passos li, .quadro li { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.1rem; border-radius: 16px; background: #2b1d4d; line-height: 1.4; color: #cfc3e6; }
+.moedas-passos strong { display: block; color: #fff; }
+.moedas-passos li:last-child { min-height: 90px; }
+.quadro { padding: 1.8rem !important; border-radius: 28px !important; background-color: #1f1439 !important; }
+.quadro ul { list-style: none; display: grid; gap: 0.6rem; align-content: start; min-height: 268px; margin-top: 1.1rem; }
+.quadro li { color: #fff; font-weight: 500; }
+.quadro li small { display: block; font-size: 0.92rem; font-weight: 400; color: #cfc3e6; }
+.etapa { min-height: 190px; }
+.etapa i { display: grid; place-items: center; width: 54px; height: 62px; margin-bottom: 1rem; clip-path: var(--hexagono); background: linear-gradient(180deg, #925bff, #5a22c9); color: #fff; font-size: 1.6rem; }
+.faixa .etapa h2 { font-size: 1.7rem; letter-spacing: -0.03em; }
+.etapa p { margin-top: 0.5rem; font-size: 1.08rem; line-height: 1.5; color: #cfc3e6; }
+.pasta { display: grid; justify-items: center; gap: 2.5rem; }
+.pasta { padding-top: 90px; }
+.pasta p { color: #cfc3e6; }
+.folha { display: grid; align-content: start; gap: 6px; height: 100%; padding: 12px; background: #f6f1ff; color: #3d2f56; font-size: 11px; line-height: 1.35; text-align: left; }
+.folha strong { font: 700 15px/1.1 var(--fonte-titulo); color: #5a22c9; }
+
+.footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 2.5rem; }
+.footer-brand p + p { margin-top: -0.7rem; }
+@media (max-width: 991px) {
+    .leitura { grid-template-columns: minmax(0, 1fr); }
+    .indice { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+    .footer-brand, .footer-contact { grid-column: 1 / -1; }
+    .politicas-nav { flex-wrap: nowrap; margin-inline: -1.5rem; padding-inline: 1.5rem; overflow-x: auto; scrollbar-width: none; }
+    .politicas-nav a { flex: none; }
+    .moedas, .quadro { padding: 1.2rem !important; }
+    .politica .tabela { min-width: 520px; }
 }
 
 /* ─── ESCALA NO COMPUTADOR (o celular não usa nada daqui) ─── */
