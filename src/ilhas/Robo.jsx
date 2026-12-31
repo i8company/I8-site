@@ -14,11 +14,61 @@ const hexagono = (r) => {
   return s;
 };
 
+/** Hexágono de pé, como o da logo, com os cantos arredondados. */
+const hexagonoMacio = (r, canto) => {
+  const p = Array.from({ length: 6 }, (_, i) => new THREE.Vector2(0, r).rotateAround(new THREE.Vector2(), (i * Math.PI) / 3));
+  const s = new THREE.Shape();
+  p.forEach((q, i) => {
+    const entra = q.clone().lerp(p[(i + 5) % 6], canto);
+    const sai = q.clone().lerp(p[(i + 1) % 6], canto);
+    s[i ? 'lineTo' : 'moveTo'](entra.x, entra.y);
+    s.quadraticCurveTo(q.x, q.y, sai.x, sai.y);
+  });
+  s.closePath();
+  return s;
+};
+
+/** O 8 deitado da logo: dois aros que se cruzam no meio. As lentes são os furos. */
+const oitoDeitado = (centro, raio, traco) => {
+  const a = Math.asin(raio / centro);
+  const fora = raio + traco / 2;
+  const dentro = raio - traco / 2;
+  const meio = traco / 2 / Math.cos(a);
+  const abre = Math.PI / 2 + a;
+  const s = new THREE.Shape();
+  // absarc ignora o moveTo inicial, por isso a reta ate o arco vai explicita
+  const ate = (p, cx, r, ang) => p.lineTo(cx + Math.cos(ang) * r, Math.sin(ang) * r);
+  s.moveTo(0, meio);
+  ate(s, centro, fora, abre);
+  s.absarc(centro, 0, fora, abre, -abre, true);
+  s.lineTo(0, -meio);
+  s.absarc(-centro, 0, fora, -Math.PI + abre, Math.PI - abre, true);
+  s.closePath();
+  for (const lado of [1, -1]) {
+    const lente = new THREE.Path();
+    lente.moveTo(lado * (centro - dentro / Math.sin(a)), 0);
+    ate(lente, lado * centro, dentro, lado > 0 ? -abre : Math.PI - abre);
+    if (lado > 0) lente.absarc(centro, 0, dentro, -abre, abre, false);
+    else lente.absarc(-centro, 0, dentro, Math.PI - abre, -Math.PI + abre, false);
+    lente.closePath();
+    s.holes.push(lente);
+  }
+  return s;
+};
+const solido = (forma, depth, bisel, bevelSegments = 8) => {
+  const g = new THREE.ExtrudeGeometry(forma, { depth, bevelEnabled: true, bevelSize: bisel, bevelThickness: bisel, bevelSegments, curveSegments: 40 });
+  return g.translate(0, 0, -depth / 2);
+};
+const LONGE = 10.4;
+const OLHO = { x: 0.49, y: 0.13 };
+
 function criarRobo() {
   const roxo = new THREE.MeshPhysicalMaterial({ color: '#7a45e6', metalness: 0.25, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.12 });
   const claro = new THREE.MeshPhysicalMaterial({ color: '#efeaf8', metalness: 0.1, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.15 });
   const metal = new THREE.MeshStandardMaterial({ color: '#b9b4c6', metalness: 1, roughness: 0.25 });
-  const vidro = new THREE.MeshPhysicalMaterial({ color: '#0d0719', metalness: 0.2, roughness: 0.08, clearcoat: 1 });
+  const moldura = new THREE.MeshStandardMaterial({ color: '#a9a6b4', metalness: 0.9, roughness: 0.34, envMapIntensity: 1.2 });
+  const prata = new THREE.MeshStandardMaterial({ color: '#ffffff', metalness: 1, roughness: 0.2, envMapIntensity: 1.9 });
+  const vidro = new THREE.MeshPhysicalMaterial({ color: '#020104', metalness: 0, roughness: 0.25, specularIntensity: 0.22 });
   const luz = new THREE.MeshBasicMaterial({ color: '#b8f7ff', toneMapped: false });
   const luzRoxa = new THREE.MeshBasicMaterial({ color: '#c79bff', toneMapped: false });
 
@@ -31,30 +81,33 @@ function criarRobo() {
 
   const robo = new THREE.Group();
   const cabeca = new THREE.Group();
-  cabeca.position.y = 0.98;
+  cabeca.position.y = 1.2;
   robo.add(cabeca);
-  peca(new RoundedBoxGeometry(2.05, 1.55, 1.45, 10, 0.55), claro, 0, 0, 0, cabeca);
-  peca(new RoundedBoxGeometry(1.68, 1.12, 0.5, 10, 0.24), vidro, 0, -0.02, 0.55, cabeca);
+  peca(solido(hexagonoMacio(1.02, 0.2), 0.8, 0.22, 12), moldura, 0, 0, 0, cabeca);
+  peca(solido(hexagonoMacio(0.97, 0.2), 0.08, 0.05), vidro, 0, 0, 0.6, cabeca);
 
-  const olhos = [-0.36, 0.36].map((x) => peca(new THREE.CapsuleGeometry(0.115, 0.17, 8, 20), luz, x, 0.07, 0.8, cabeca));
+  // Óculos prateados com o 8 da logo
+  peca(solido(oitoDeitado(OLHO.x, 0.325, 0.085), 0.07, 0.035, 10), prata, 0, OLHO.y, 0.76, cabeca);
+
+  const olhos = [-OLHO.x, OLHO.x].map((x) => peca(new THREE.CapsuleGeometry(0.1, 0.1, 8, 24), luz, x, OLHO.y, 0.74, cabeca));
   olhos.forEach((o) => { o.scale.z = 0.25; });
-  const boca = peca(new THREE.TorusGeometry(0.16, 0.034, 12, 32, Math.PI), luz, 0, -0.2, 0.8, cabeca);
+  const boca = peca(new THREE.TorusGeometry(0.16, 0.034, 12, 32, Math.PI), luz, 0, -0.4, 0.71, cabeca);
   boca.rotation.z = Math.PI;
 
   // Fone de atendente
   for (const lado of [-1, 1]) {
-    const fone = peca(new THREE.CylinderGeometry(0.36, 0.36, 0.26, 40), roxo, lado * 1.09, 0, 0, cabeca);
+    const fone = peca(new THREE.CylinderGeometry(0.36, 0.36, 0.26, 40), roxo, lado * 1.17, 0, 0, cabeca);
     fone.rotation.z = Math.PI / 2;
-    const anel = peca(new THREE.TorusGeometry(0.22, 0.035, 12, 40), luzRoxa, lado * 1.225, 0, 0, cabeca);
+    const anel = peca(new THREE.TorusGeometry(0.22, 0.035, 12, 40), luzRoxa, lado * 1.305, 0, 0, cabeca);
     anel.rotation.y = Math.PI / 2;
   }
-  const arco = peca(new THREE.TorusGeometry(1.1, 0.075, 16, 64, Math.PI), roxo, 0, 0.02, 0, cabeca);
-  arco.scale.y = 0.86;
-  const curva = new THREE.CatmullRomCurve3([[1.12, -0.3, 0.1], [1.05, -0.62, 0.5], [0.72, -0.76, 0.86], [0.42, -0.72, 0.98]].map((p) => new THREE.Vector3(...p)));
+  const aro = hexagonoMacio(1.36, 0.16).getPoints(12).filter((p) => p.y > -0.05).sort((p, q) => p.x - q.x || (p.x < 0 ? p.y - q.y : q.y - p.y));
+  peca(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(aro.map((p) => new THREE.Vector3(p.x, p.y, 0)), false, 'centripetal'), 120, 0.075, 16), roxo, 0, 0, 0, cabeca);
+  const curva = new THREE.CatmullRomCurve3([[1.2, -0.3, 0.1], [1.08, -0.66, 0.55], [0.74, -0.8, 0.86], [0.44, -0.74, 0.95]].map((p) => new THREE.Vector3(...p)));
   peca(new THREE.TubeGeometry(curva, 32, 0.032, 10), metal, 0, 0, 0, cabeca);
-  peca(new THREE.SphereGeometry(0.085, 24, 24), roxo, 0.4, -0.72, 0.98, cabeca);
-  peca(new THREE.CylinderGeometry(0.03, 0.03, 0.3, 16), metal, 0, 1.06, 0, cabeca);
-  const antena = peca(new THREE.SphereGeometry(0.1, 24, 24), luzRoxa, 0, 1.26, 0, cabeca);
+  peca(new THREE.SphereGeometry(0.085, 24, 24), roxo, 0.42, -0.74, 0.95, cabeca);
+  peca(new THREE.CylinderGeometry(0.03, 0.03, 0.3, 16), metal, 0, 1.45, 0, cabeca);
+  const antena = peca(new THREE.SphereGeometry(0.1, 24, 24), luzRoxa, 0, 1.65, 0, cabeca);
 
   const corpo = new THREE.Group();
   corpo.position.y = -0.62;
@@ -112,7 +165,7 @@ export default function Robo() {
     cena.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
     cena.environmentIntensity = 0.75;
     const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
-    camera.position.set(0, 0.35, 9.6);
+    camera.position.set(0, 0.6, LONGE);
     const foco = new THREE.DirectionalLight('#ffffff', 2.2);
     foco.position.set(3, 5, 6);
     const contra = new THREE.PointLight('#a45bff', 60, 14);
@@ -142,8 +195,8 @@ export default function Robo() {
       r.robo.rotation.y = -0.16 + olhar.x * 0.28;
       r.cabeca.rotation.set(olhar.y * 0.28, olhar.x * 0.5, Math.sin(t * 0.8) * 0.03);
       r.olhos.forEach((o, i) => {
-        o.position.x = (i ? 0.36 : -0.36) + olhar.x * 0.09;
-        o.position.y = 0.07 - olhar.y * 0.06;
+        o.position.x = (i ? OLHO.x : -OLHO.x) + olhar.x * 0.06;
+        o.position.y = OLHO.y - olhar.y * 0.04;
         o.scale.y = t % 4.2 < 0.13 ? 0.12 : 1;
       });
       const acena = Math.max(0, Math.sin(((t % 7) / 2.6) * Math.PI)) * (t % 7 < 2.6 ? 1 : 0);
@@ -157,7 +210,7 @@ export default function Robo() {
       if (!w || !h) return;
       renderer.setSize(w, h);
       camera.aspect = w / h;
-      camera.position.z = 9.6 * Math.max(1, 0.8 / camera.aspect);
+      camera.position.z = LONGE * Math.max(1, 0.8 / camera.aspect);
       camera.updateProjectionMatrix();
       desenhar();
     };
@@ -175,5 +228,5 @@ export default function Robo() {
       pmrem.dispose();
     };
   }, []);
-  return <div className="robo" ref={caixa} role="img" aria-label="Robô atendente da i8 com fone de ouvido, acenando" />;
+  return <div className="robo" ref={caixa} role="img" aria-label="Robô atendente da i8 com cabeça hexagonal, óculos prateados em forma de 8 e fone de ouvido, acenando" />;
 }
