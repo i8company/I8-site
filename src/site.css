@@ -356,7 +356,6 @@
 .folha strong { font: 700 15px/1.1 var(--fonte-titulo); color: #5a22c9; }
 
 .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 2.5rem; }
-.footer-brand p + p { margin-top: -0.7rem; }
 @media (max-width: 991px) {
     .leitura { grid-template-columns: minmax(0, 1fr); }
     .indice { display: none; }
